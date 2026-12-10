@@ -24,7 +24,7 @@ DEADLOCK cycle 1:
 | `xray` | `target/xray` | CLI: `xray summary`, `xray graph`, `xray cycles`, `xray inversions` (JSON except summary) |
 | `xrayd` | `target/xrayd` | Resource manager: serves the same data at `/dev/xray/{graph,cycles,inversions,summary}`; every open is a fresh snapshot |
 | fixtures | `fixtures/` | Programs that hang on purpose: AB-BA mutex deadlock, two-process SEND cycle, priority inversion (with and without inheritance) |
-| MCP server | `host/` | Work in progress: lets Claude, Codex or any MCP client build, deploy, run and query a QNX target |
+| MCP server | `host/` | Lets Claude, Codex or any MCP client build, deploy, run and query a QNX target. See [host/README.md](host/README.md) |
 
 ## How the graph is built
 
