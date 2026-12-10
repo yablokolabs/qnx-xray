@@ -26,6 +26,12 @@ DEADLOCK cycle 1:
 | fixtures | `fixtures/` | Programs that hang on purpose: AB-BA mutex deadlock, two-process SEND cycle, priority inversion (with and without inheritance) |
 | MCP server | `host/` | Lets Claude, Codex or any MCP client build, deploy, run and query a QNX target. See [host/README.md](host/README.md) |
 
+## Architecture
+
+![How qnx-xray works: an AI agent calls the MCP server on the host, which reaches xrayd on the QNX 8.0 target over SSH; libxray builds the wait-for graph from procfs thread state](docs/diagrams/architecture.png)
+
+Source: [docs/diagrams/architecture.html](docs/diagrams/architecture.html).
+
 ## How the graph is built
 
 - **Message passing.** A SEND- or REPLY-blocked thread carries the server pid in `blocked.connect.pid`. A message wait is an OR-wait over the server's threads: if the server has a thread in RECEIVE on that channel, the sender can still make progress, so it is never reported as deadlocked.
