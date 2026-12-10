@@ -1,0 +1,14 @@
+#!/bin/bash
+# Copy files to the target: tools/qnx-push build/x86_64/xray [...] [-d /tmp]
+. "$(dirname "$0")/env.sh"
+dest=/tmp
+files=()
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -d) dest=$2; shift 2 ;;
+        *) files+=("$1"); shift ;;
+    esac
+done
+scp_opts=("${XRAY_SSH_OPTS[@]}")
+scp_opts[2]=-P   # scp spells the port flag -P
+exec scp "${scp_opts[@]}" "${files[@]}" "$XRAY_USER@$XRAY_TARGET:$dest/"

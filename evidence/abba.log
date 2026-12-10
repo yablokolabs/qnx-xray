@@ -1,0 +1,8 @@
+READY abba pid=1736725 tids=2,3
+--- xray summary
+threads: 117  waiting: 3  deadlocked: 2  cycles: 1  inversions: 0
+DEADLOCK cycle 1:
+  abba pid 1736725 tid 2 (prio 10) waits for mutex 0x517822200c held by tid 3
+  abba pid 1736725 tid 3 (prio 10) waits for mutex 0x5178222014 held by tid 2
+--- xray cycles
+{"version":1,"time_ns":1796879366577675624,"cycles":[{"threads":[{"pid":1736725,"tid":2,"process":"abba","prio":10,"state":"MUTEX","waits_for":{"kind":"mutex","pid":1736725,"tid":3,"addr":"0x517822200c"}},{"pid":1736725,"tid":3,"process":"abba","prio":10,"state":"MUTEX","waits_for":{"kind":"mutex","pid":1736725,"tid":2,"addr":"0x5178222014"}}]}],"stuck_behind_cycle":[]}

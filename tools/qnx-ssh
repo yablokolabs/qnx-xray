@@ -1,0 +1,4 @@
+#!/bin/bash
+# Run a command on the QNX target: tools/qnx-ssh 'pidin -f an'
+. "$(dirname "$0")/env.sh"
+exec ssh "${XRAY_SSH_OPTS[@]}" "$XRAY_USER@$XRAY_TARGET" "$@"
