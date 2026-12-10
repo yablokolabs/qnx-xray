@@ -56,5 +56,16 @@ $SSH 'cd /tmp; ./xray summary; echo "--- xray graph"; ./xray graph' > "$EVIDENCE
 got=$(json_of idle | jq '(.cycles|length) + (.inversions|length)')
 [ "$got" = 0 ] && ok "idle system: no cycles, no inversions" || bad idle "expected 0 findings, got $got"
 
+# 6. Resource manager: /dev/xray/cycles reports the same AB-BA cycle as the CLI
+$SSH 'cd /tmp; pidin -f an | grep -q xrayd || ./xrayd; sleep 1; ./abba 30 > /tmp/rm.ready & sleep 2; cat /tmp/rm.ready; echo "--- ls"; ls /dev/xray; echo "--- xray cycles"; cat /dev/xray/cycles; slay -f -Q abba; true' > "$EVIDENCE/resmgr.log"
+pid=$(sed -n 's/.*pid=\([0-9]*\).*/\1/p' "$EVIDENCE/resmgr.log")
+files=$(sed -n '/^--- ls$/,/^--- xray/p' "$EVIDENCE/resmgr.log" | grep -vc '^---')
+got=$(json_of resmgr | jq -r --argjson p "$pid" '[.cycles[] | select(any(.threads[]; .pid==$p)) | .threads[] | .tid] | sort | join(",")')
+[ "$files" = 4 ] && [ "$got" = "2,3" ] && ok "/dev/xray: 4 files, cycles = tids $got" || bad resmgr "expected 4 files and tids 2,3, got $files files and '$got'"
+
+# 7. Resource manager under churn: 100 reads while fixtures start and die, daemon stays up
+$SSH 'cd /tmp; i=0; bad=0; while [ $i -lt 100 ]; do if [ $((i % 10)) = 0 ]; then ./abba 2 >/dev/null & ./sendcycle 2 >/dev/null & fi; cat /dev/xray/graph >/dev/null || bad=$((bad+1)); i=$((i+1)); done; echo "reads=$i failed=$bad alive=$(pidin -f an | grep -c xrayd)"' > "$EVIDENCE/resmgr-stress.log"
+grep -q 'reads=100 failed=0 alive=1' "$EVIDENCE/resmgr-stress.log" && ok "/dev/xray stress: 100 reads, 0 failures, daemon alive" || bad resmgr-stress "$(cat "$EVIDENCE/resmgr-stress.log")"
+
 echo "passed $pass, failed $fail"
 [ "$fail" = 0 ]

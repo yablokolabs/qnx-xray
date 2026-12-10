@@ -1,0 +1,8 @@
+READY abba pid=4399126 tids=2,3
+--- ls
+cycles
+graph
+inversions
+summary
+--- xray cycles
+{"version":1,"time_ns":1796880525299961895,"cycles":[{"threads":[{"pid":4399126,"tid":2,"process":"abba","prio":10,"state":"MUTEX","waits_for":{"kind":"mutex","pid":4399126,"tid":3,"addr":"0x1f582cb00c"}},{"pid":4399126,"tid":3,"process":"abba","prio":10,"state":"MUTEX","waits_for":{"kind":"mutex","pid":4399126,"tid":2,"addr":"0x1f582cb014"}}]}],"stuck_behind_cycle":[]}

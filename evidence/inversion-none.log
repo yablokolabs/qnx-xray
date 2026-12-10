@@ -1,6 +1,6 @@
-READY inversion mode=none pid=1912853 low=2 high=3 med=4
+READY inversion mode=none pid=4153366 low=2 high=3 med=4
 --- xray summary
-threads: 118  waiting: 2  deadlocked: 0  cycles: 0  inversions: 1
-INVERSION (mutex, active): inversion pid 1912853 tid 3 prio 30 waits on inversion pid 1912853 tid 2 prio 10; starved by inversion pid 1912853 tid 4 prio 20
+threads: 119  waiting: 2  deadlocked: 0  cycles: 0  inversions: 1
+INVERSION (mutex, active): inversion pid 4153366 tid 3 prio 30 waits on inversion pid 4153366 tid 2 prio 10; starved by inversion pid 4153366 tid 4 prio 20
 --- xray inversions
-{"version":1,"time_ns":1796879375067431048,"inversions":[{"via":"mutex","active":true,"waiter":{"pid":1912853,"tid":3,"process":"inversion","prio":30,"real_prio":30,"state":"MUTEX"},"holder":{"pid":1912853,"tid":2,"process":"inversion","prio":10,"real_prio":10,"state":"READY"},"starved_by":{"pid":1912853,"tid":4,"process":"inversion","prio":20,"real_prio":20,"state":"RUNNING"}}]}
+{"version":1,"time_ns":1796880514360977039,"inversions":[{"via":"mutex","active":true,"waiter":{"pid":4153366,"tid":3,"process":"inversion","prio":30,"real_prio":30,"state":"MUTEX"},"holder":{"pid":4153366,"tid":2,"process":"inversion","prio":10,"real_prio":10,"state":"READY"},"starved_by":{"pid":4153366,"tid":4,"process":"inversion","prio":20,"real_prio":20,"state":"RUNNING"}}]}
