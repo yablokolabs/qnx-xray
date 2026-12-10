@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/brand/logo.png" alt="qnx-xray" width="600"></p>
+
 # qnx-xray
 
 **See who is waiting on whom on a QNX 8.0 system, and let an AI coding agent see it too.**
