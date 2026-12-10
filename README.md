@@ -4,6 +4,8 @@
 
 **See who is waiting on whom on a QNX 8.0 system, and let an AI coding agent see it too.**
 
+▶ **Demo video (2:25):** [youtu.be/3VFRWgA3WO4](https://youtu.be/3VFRWgA3WO4). Claude Code uses the qnx-xray MCP server to find and fix a deadlock on a live QNX 8.0 target.
+
 QNX hangs are hard to see. A client is REPLY-blocked on a server that is SEND-blocked back. Two threads each hold the mutex the other wants. A high-priority thread starves because priority inheritance was turned off. `pidin` shows each thread's state, but nothing joins those states into a graph.
 
 qnx-xray builds that graph from the kernel's own view and names the problems by pid and thread:
